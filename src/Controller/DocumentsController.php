@@ -9,15 +9,12 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
+use Doctrine\Persistence\ManagerRegistry;
 
-/**
- * @Route("/documents")
- */
+#[Route('/documents')]
 class DocumentsController extends AbstractController
 {
-    /**
-     * @Route("/", name="documents_index", methods={"GET"})
-     */
+    #[Route('/', name: 'documents_index', methods: ['GET'])]
     public function index(DocumentsRepository $documentsRepository): Response
     {
         return $this->render('documents/index.html.twig', [
@@ -25,17 +22,15 @@ class DocumentsController extends AbstractController
         ]);
     }
 
-    /**
-     * @Route("/new", name="documents_new", methods={"GET","POST"})
-     */
-    public function new(Request $request): Response
+    #[Route('/new', name: 'documents_new', methods: ['GET','POST'])]
+    public function new(Request $request, ManagerRegistry $doctrine): Response
     {
         $document = new Documents();
         $form = $this->createForm(DocumentsType::class, $document);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $entityManager = $this->getDoctrine()->getManager();
+            $entityManager = $doctrine->getManager();
             $entityManager->persist($document);
             $entityManager->flush();
 
@@ -48,9 +43,7 @@ class DocumentsController extends AbstractController
         ]);
     }
 
-    /**
-     * @Route("/{id}", name="documents_show", methods={"GET"})
-     */
+    #[Route('/{id}', name: 'documents_show', methods: ['GET'])]
     public function show(Documents $document): Response
     {
         return $this->render('documents/show.html.twig', [
@@ -58,16 +51,14 @@ class DocumentsController extends AbstractController
         ]);
     }
 
-    /**
-     * @Route("/{id}/edit", name="documents_edit", methods={"GET","POST"})
-     */
-    public function edit(Request $request, Documents $document): Response
+    #[Route('/{id}/edit', name: 'documents_edit', methods: ['GET','POST'])]
+    public function edit(Request $request, Documents $document, ManagerRegistry $doctrine): Response
     {
         $form = $this->createForm(DocumentsType::class, $document);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $this->getDoctrine()->getManager()->flush();
+            $doctrine->getManager()->flush();
 
             return $this->redirectToRoute('documents_index');
         }
@@ -78,13 +69,11 @@ class DocumentsController extends AbstractController
         ]);
     }
 
-    /**
-     * @Route("/{id}", name="documents_delete", methods={"DELETE"})
-     */
-    public function delete(Request $request, Documents $document): Response
+    #[Route('/{id}', name: 'documents_delete', methods: ['DELETE'])]
+    public function delete(Request $request, Documents $document, ManagerRegistry $doctrine): Response
     {
         if ($this->isCsrfTokenValid('delete'.$document->getId(), $request->request->get('_token'))) {
-            $entityManager = $this->getDoctrine()->getManager();
+            $entityManager = $doctrine->getManager();
             $entityManager->remove($document);
             $entityManager->flush();
         }

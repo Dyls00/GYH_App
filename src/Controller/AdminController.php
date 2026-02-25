@@ -8,10 +8,8 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 
 class AdminController extends AbstractController
 {
-	/**
-     * @Route("/")
-     */
-    public function index(): Response
+    #[Route('/')]
+        public function index(): Response
     {
  		return $this->render('admin/adminhome.html.twig');
     }

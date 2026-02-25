@@ -8,37 +8,30 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
+use Doctrine\Persistence\ManagerRegistry;
 
-/**
- * @Route("/projets/etapes")
- */
+#[Route('/projets/etapes')]
 class ProjetsEtapesController extends AbstractController
 {
-    /**
-     * @Route("/", name="projets_etapes_index", methods={"GET"})
-     */
-    public function index(): Response
+    #[Route('/', name: 'projets_etapes_index', methods: ['GET'])]
+    public function index(ManagerRegistry $doctrine): Response
     {
-        $projetsEtapes = $this->getDoctrine()
-            ->getRepository(ProjetsEtapes::class)
-            ->findAll();
+        $projetsEtapes = $doctrine->getRepository(ProjetsEtapes::class)->findAll();
 
         return $this->render('projets_etapes/index.html.twig', [
             'projets_etapes' => $projetsEtapes,
         ]);
     }
 
-    /**
-     * @Route("/new", name="projets_etapes_new", methods={"GET","POST"})
-     */
-    public function new(Request $request): Response
+    #[Route('/new', name: 'projets_etapes_new', methods: ['GET','POST'])]
+    public function new(Request $request, ManagerRegistry $doctrine): Response
     {
         $projetsEtape = new ProjetsEtapes();
         $form = $this->createForm(ProjetsEtapesType::class, $projetsEtape);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $entityManager = $this->getDoctrine()->getManager();
+            $entityManager = $doctrine->getManager();
             $entityManager->persist($projetsEtape);
             $entityManager->flush();
 
@@ -51,9 +44,7 @@ class ProjetsEtapesController extends AbstractController
         ]);
     }
 
-    /**
-     * @Route("/{id}", name="projets_etapes_show", methods={"GET"})
-     */
+    #[Route('/{id}', name: 'projets_etapes_show', methods: ['GET'])]
     public function show(ProjetsEtapes $projetsEtape): Response
     {
         return $this->render('projets_etapes/show.html.twig', [
@@ -61,16 +52,14 @@ class ProjetsEtapesController extends AbstractController
         ]);
     }
 
-    /**
-     * @Route("/{id}/edit", name="projets_etapes_edit", methods={"GET","POST"})
-     */
-    public function edit(Request $request, ProjetsEtapes $projetsEtape): Response
+    #[Route('/{id}/edit', name: 'projets_etapes_edit', methods: ['GET','POST'])]
+    public function edit(Request $request, ProjetsEtapes $projetsEtape, ManagerRegistry $doctrine): Response
     {
         $form = $this->createForm(ProjetsEtapesType::class, $projetsEtape);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $this->getDoctrine()->getManager()->flush();
+            $doctrine->getManager()->flush();
 
             return $this->redirectToRoute('projets_etapes_index');
         }
@@ -81,13 +70,11 @@ class ProjetsEtapesController extends AbstractController
         ]);
     }
 
-    /**
-     * @Route("/{id}", name="projets_etapes_delete", methods={"DELETE"})
-     */
-    public function delete(Request $request, ProjetsEtapes $projetsEtape): Response
+    #[Route('/{id}', name: 'projets_etapes_delete', methods: ['DELETE'])]
+    public function delete(Request $request, ProjetsEtapes $projetsEtape, ManagerRegistry $doctrine): Response
     {
         if ($this->isCsrfTokenValid('delete'.$projetsEtape->getId(), $request->request->get('_token'))) {
-            $entityManager = $this->getDoctrine()->getManager();
+            $entityManager = $doctrine->getManager();
             $entityManager->remove($projetsEtape);
             $entityManager->flush();
         }

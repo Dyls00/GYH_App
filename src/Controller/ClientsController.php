@@ -8,37 +8,30 @@ use Symfony\Bundle\FrameworkBundle\Controller\AbstractController;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Symfony\Component\Routing\Annotation\Route;
+use Doctrine\Persistence\ManagerRegistry;
 
-/**
- * @Route("/clients")
- */
+#[Route('/clients')]
 class ClientsController extends AbstractController
 {
-    /**
-     * @Route("/", name="clients_index", methods={"GET"})
-     */
-    public function index(): Response
+    #[Route('/', name: 'clients_index', methods: ['GET'])]
+    public function index(ManagerRegistry $doctrine): Response
     {
-        $clients = $this->getDoctrine()
-            ->getRepository(Clients::class)
-            ->findAll();
+        $clients = $doctrine->getRepository(Clients::class)->findAll();
 
         return $this->render('clients/index.html.twig', [
             'clients' => $clients,
         ]);
     }
 
-    /**
-     * @Route("/new", name="clients_new", methods={"GET","POST"})
-     */
-    public function new(Request $request): Response
+    #[Route('/new', name: 'clients_new', methods: ['GET','POST'])]
+    public function new(Request $request, ManagerRegistry $doctrine): Response
     {
         $client = new Clients();
         $form = $this->createForm(ClientsType::class, $client);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $entityManager = $this->getDoctrine()->getManager();
+            $entityManager = $doctrine->getManager();
             $entityManager->persist($client);
             $entityManager->flush();
 
@@ -51,9 +44,7 @@ class ClientsController extends AbstractController
         ]);
     }
 
-    /**
-     * @Route("/{id}", name="clients_show", methods={"GET"})
-     */
+    #[Route('/{id}', name: 'clients_show', methods: ['GET'])]
     public function show(Clients $client): Response
     {
         return $this->render('clients/show.html.twig', [
@@ -61,16 +52,14 @@ class ClientsController extends AbstractController
         ]);
     }
 
-    /**
-     * @Route("/{id}/edit", name="clients_edit", methods={"GET","POST"})
-     */
-    public function edit(Request $request, Clients $client): Response
+    #[Route('/{id}/edit', name: 'clients_edit', methods: ['GET','POST'])]
+    public function edit(Request $request, Clients $client, ManagerRegistry $doctrine): Response
     {
         $form = $this->createForm(ClientsType::class, $client);
         $form->handleRequest($request);
 
         if ($form->isSubmitted() && $form->isValid()) {
-            $this->getDoctrine()->getManager()->flush();
+            $doctrine->getManager()->flush();
 
             return $this->redirectToRoute('clients_index');
         }
@@ -81,13 +70,11 @@ class ClientsController extends AbstractController
         ]);
     }
 
-    /**
-     * @Route("/{id}", name="clients_delete", methods={"DELETE"})
-     */
-    public function delete(Request $request, Clients $client): Response
+    #[Route('/{id}', name: 'clients_delete', methods: ['DELETE'])]
+    public function delete(Request $request, Clients $client, ManagerRegistry $doctrine): Response
     {
         if ($this->isCsrfTokenValid('delete'.$client->getId(), $request->request->get('_token'))) {
-            $entityManager = $this->getDoctrine()->getManager();
+            $entityManager = $doctrine->getManager();
             $entityManager->remove($client);
             $entityManager->flush();
         }
