@@ -8,10 +8,9 @@ use Doctrine\ORM\Mapping as ORM;
 
 /**
  * Clients
- *
- * @ORM\Table(name="clients")
- * @ORM\Entity
  */
+#[ORM\Table(name: 'clients')]
+#[ORM\Entity]
 class Clients
 {
     public function __toString()
@@ -20,72 +19,61 @@ class Clients
     }
     /**
      * @var int
-     *
-     * @ORM\Column(name="id", type="integer", nullable=false)
-     * @ORM\Id
-     * @ORM\GeneratedValue(strategy="IDENTITY")
      */
+    #[ORM\Column(name: 'id', type: 'integer', nullable: false)]
+    #[ORM\Id]
+    #[ORM\GeneratedValue(strategy: 'IDENTITY')]
     private $id;
 
     /**
      * @var string
-     *
-     * @ORM\Column(name="nom", type="string", length=20, nullable=false)
      */
+    #[ORM\Column(name: 'nom', type: 'string', length: 20, nullable: false)]
     private $nom;
 
     /**
      * @var string
-     *
-     * @ORM\Column(name="prenom", type="string", length=20, nullable=false)
      */
+    #[ORM\Column(name: 'prenom', type: 'string', length: 20, nullable: false)]
     private $prenom;
 
     /**
      * @var \DateTime
-     *
-     * @ORM\Column(name="date_naissance", type="date", nullable=false)
      */
+    #[ORM\Column(name: 'date_naissance', type: 'date', nullable: false)]
     private $dateNaissance;
 
     /**
      * @var string
-     *
-     * @ORM\Column(name="adresse", type="string", length=100, nullable=false)
      */
+    #[ORM\Column(name: 'adresse', type: 'string', length: 100, nullable: false)]
     private $adresse;
 
     /**
      * @var int
-     *
-     * @ORM\Column(name="code_postale", type="integer", nullable=false)
      */
+    #[ORM\Column(name: 'code_postale', type: 'integer', nullable: false)]
     private $codePostale;
 
     /**
      * @var string
-     *
-     * @ORM\Column(name="ville", type="string", length=50, nullable=false)
      */
+    #[ORM\Column(name: 'ville', type: 'string', length: 50, nullable: false)]
     private $ville;
 
     /**
      * @var string
-     *
-     * @ORM\Column(name="telephone", type="string", length=15, nullable=false)
      */
+    #[ORM\Column(name: 'telephone', type: 'string', length: 15, nullable: false)]
     private $telephone;
 
     /**
      * @var string
-     *
-     * @ORM\Column(name="email", type="string", length=50, nullable=false)
      */
+    #[ORM\Column(name: 'email', type: 'string', length: 50, nullable: false)]
     private $email;
 
-    /**
-     * @ORM\OneToMany(targetEntity=Projets::class, mappedBy="client")
-     */
+    #[ORM\OneToMany(targetEntity: Projets::class, mappedBy: 'client')]
     private $projets;
 
     public function __construct()

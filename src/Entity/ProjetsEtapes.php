@@ -8,38 +8,32 @@ use Doctrine\ORM\Mapping as ORM;
 
 /**
  * ProjetsEtapes
- *
- * @ORM\Table(name="projets_etapes")
- * @ORM\Entity
  */
+#[ORM\Table(name: 'projets_etapes')]
+#[ORM\Entity]
 class ProjetsEtapes
 {
     /**
      * @var int
-     *
-     * @ORM\Column(name="id", type="integer", nullable=false)
-     * @ORM\Id
-     * @ORM\GeneratedValue(strategy="IDENTITY")
      */
+    #[ORM\Column(name: 'id', type: 'integer', nullable: false)]
+    #[ORM\Id]
+    #[ORM\GeneratedValue(strategy: 'IDENTITY')]
     private $id;
 
     /**
      * @var int
-     *
-     * @ORM\Column(name="id_projet", type="integer", nullable=false)
      */
+    #[ORM\Column(name: 'id_projet', type: 'integer', nullable: false)]
     private $idProjet;
 
     /**
      * @var int
-     *
-     * @ORM\Column(name="id_etape", type="integer", nullable=false)
      */
+    #[ORM\Column(name: 'id_etape', type: 'integer', nullable: false)]
     private $idEtape;
 
-    /**
-     * @ORM\ManyToMany(targetEntity=Projets::class, mappedBy="etapes")
-     */
+    #[ORM\ManyToMany(targetEntity: Projets::class, mappedBy: 'etapes')]
     private $projets;
 
     public function __construct()

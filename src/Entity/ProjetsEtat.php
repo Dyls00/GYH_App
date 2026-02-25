@@ -6,10 +6,9 @@ use Doctrine\ORM\Mapping as ORM;
 
 /**
  * ProjetsEtat
- *
- * @ORM\Table(name="projets_etat")
- * @ORM\Entity
  */
+#[ORM\Table(name: 'projets_etat')]
+#[ORM\Entity]
 class ProjetsEtat
 {
     public function __toString()
@@ -18,23 +17,19 @@ class ProjetsEtat
     }
     /**
      * @var int
-     *
-     * @ORM\Column(name="id", type="integer", nullable=false)
-     * @ORM\Id
-     * @ORM\GeneratedValue(strategy="IDENTITY")
      */
+    #[ORM\Column(name: 'id', type: 'integer', nullable: false)]
+    #[ORM\Id]
+    #[ORM\GeneratedValue(strategy: 'IDENTITY')]
     private $id;
 
     /**
      * @var string
-     *
-     * @ORM\Column(name="libelle", type="string", length=50, nullable=false)
      */
+    #[ORM\Column(name: 'libelle', type: 'string', length: 50, nullable: false)]
     private $libelle;
 
-    /**
-     * @ORM\OneToOne(targetEntity=Projets::class, mappedBy="etat", cascade={"persist", "remove"})
-     */
+    #[ORM\OneToOne(targetEntity: Projets::class, mappedBy: 'etat', cascade: ['persist', 'remove'])]
     private $projets;
 
     public function getId(): ?int

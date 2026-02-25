@@ -6,26 +6,23 @@ use Doctrine\ORM\Mapping as ORM;
 
 /**
  * Etapes
- *
- * @ORM\Table(name="etapes")
- * @ORM\Entity
  */
+#[ORM\Table(name: 'etapes')]
+#[ORM\Entity]
 class Etapes
 {
     /**
      * @var int
-     *
-     * @ORM\Column(name="id", type="integer", nullable=false)
-     * @ORM\Id
-     * @ORM\GeneratedValue(strategy="IDENTITY")
      */
+    #[ORM\Column(name: 'id', type: 'integer', nullable: false)]
+    #[ORM\Id]
+    #[ORM\GeneratedValue(strategy: 'IDENTITY')]
     private $id;
 
     /**
      * @var string
-     *
-     * @ORM\Column(name="libelle", type="string", length=100, nullable=false)
      */
+    #[ORM\Column(name: 'libelle', type: 'string', length: 100, nullable: false)]
     private $libelle;
 
     public function getId(): ?int

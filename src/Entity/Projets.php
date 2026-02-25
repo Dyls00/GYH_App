@@ -10,10 +10,9 @@ use DateTimeInterface;
 
 /**
  * Projets
- *
- * @ORM\Table(name="projets")
- * @ORM\Entity
  */
+#[ORM\Table(name: 'projets')]
+#[ORM\Entity]
 class Projets 
 {
 
@@ -23,52 +22,42 @@ class Projets
     }
     /**
      * @var int
-     *
-     * @ORM\Column(name="id", type="integer", nullable=false)
-     * @ORM\Id
-     * @ORM\GeneratedValue(strategy="IDENTITY")
      */
+    #[ORM\Column(name: 'id', type: 'integer', nullable: false)]
+    #[ORM\Id]
+    #[ORM\GeneratedValue(strategy: 'IDENTITY')]
     private $id;
 
     /**
      * @var string
-     *
-     * @ORM\Column(name="nom", type="string", length=255, nullable=false)
      */
+    #[ORM\Column(name: 'nom', type: 'string', length: 255, nullable: false)]
     private $nom;
 
     /**
      * @var \DateTime
-     * @ORM\Column(name="date_debut", type="date", nullable=false)
      */
+    #[ORM\Column(name: 'date_debut', type: 'date', nullable: false)]
     private $dateDebut;
 
     /**
      * @var \DateTime
-     * @ORM\Column(name="date_fin", type="date", nullable=true, options={"default"="NULL"})
      */
+    #[ORM\Column(name: 'date_fin', type: 'date', nullable: true, options: ['default' => 'NULL'])]
     private $dateFin = 'NULL';
 
-    /**
-     * @ORM\ManyToOne(targetEntity=Clients::class, inversedBy="projets")
-     * @ORM\JoinColumn(nullable=false)
-     */
+    #[ORM\JoinColumn(nullable: false)]
+    #[ORM\ManyToOne(targetEntity: Clients::class, inversedBy: 'projets')]
     private $client;
 
-    /**
-     * @ORM\OneToOne(targetEntity=ProjetsEtat::class, inversedBy="projets")
-     * @ORM\JoinColumn(nullable=false)
-     */
+    #[ORM\JoinColumn(nullable: false)]
+    #[ORM\OneToOne(targetEntity: ProjetsEtat::class, inversedBy: 'projets')]
     private $etat;
 
-    /**
-     * @ORM\ManyToMany(targetEntity=Documents::class, inversedBy="projets")
-     */
+    #[ORM\ManyToMany(targetEntity: Documents::class, inversedBy: 'projets')]
     private $documents;
 
-    /**
-     * @ORM\ManyToMany(targetEntity=ProjetsEtapes::class, inversedBy="projets")
-     */
+    #[ORM\ManyToMany(targetEntity: ProjetsEtapes::class, inversedBy: 'projets')]
     private $etapes;
 
     public function __construct()
@@ -122,10 +111,10 @@ class Projets
 
     /**
      * Set the Date fin value on create
-     * @ORM\PrePersist()
      * @param \DateTimeInterface $dateFin
      * @return self
      */
+    #[ORM\PrePersist]
     public function setDateFin(?\DateTimeInterface $dateFin): self
     {
         $this->dateFin = $dateFin;

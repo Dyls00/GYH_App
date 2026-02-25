@@ -7,30 +7,22 @@ use Doctrine\Common\Collections\ArrayCollection;
 use Doctrine\Common\Collections\Collection;
 use Doctrine\ORM\Mapping as ORM;
 
-/**
- * @ORM\Entity(repositoryClass=DocumentsRepository::class)
- */
+#[ORM\Entity(repositoryClass: DocumentsRepository::class)]
 class Documents
 {
     public function __toString()
     {
         return $this->nom;
     }
-    /**
-     * @ORM\Id
-     * @ORM\GeneratedValue
-     * @ORM\Column(type="integer")
-     */
+    #[ORM\Id]
+    #[ORM\GeneratedValue]
+    #[ORM\Column(type: 'integer')]
     private $id;
 
-    /**
-     * @ORM\Column(type="string", length=255)
-     */
+    #[ORM\Column(type: 'string', length: 255)]
     private $name;
 
-    /**
-     * @ORM\ManyToMany(targetEntity=Projets::class, mappedBy="documents")
-     */
+    #[ORM\ManyToMany(targetEntity: Projets::class, mappedBy: 'documents')]
     private $projets;
 
     public function __construct()
