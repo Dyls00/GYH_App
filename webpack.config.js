@@ -42,6 +42,11 @@ Encore
     .cleanupOutputBeforeBuild()
     .enableBuildNotifications()
     .enableSourceMaps(!Encore.isProduction())
+    .options({
+        sassLoaderOptions: {
+            quietDeps: true // supprime les warnings venant des node_modules
+        }
+    })
     // enables hashed filenames (e.g. app.abc123.css)
     .enableVersioning(Encore.isProduction())
     .enableSassLoader()
