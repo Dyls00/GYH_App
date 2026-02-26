@@ -10,8 +10,6 @@ import './styles/sass/app.scss';
 
 // start the Stimulus application
 import './bootstrap';
-import jquery from 'jquery'
-import $ from "jquery";
 global.$ = $;
 
 require('@fortawesome/fontawesome-free/css/all.min.css');
